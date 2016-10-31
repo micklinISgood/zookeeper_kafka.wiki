@@ -112,10 +112,13 @@ Wait for a few seconds for it to start. You can be sure that the server has star
 
 excerpt from ~/kafka/kafka.log
 
+```
 ...
 
 [2015-07-29 06:02:41,736] INFO New leader is 0 (kafka.server.ZookeeperLeaderElector$LeaderChangeListener)
 [2015-07-29 06:02:41,776] INFO [Kafka Server 0], started (kafka.server.KafkaServer)
+
+```
 You now have a Kafka server which is listening on port 9092.
 
 ###Step 7 — Test the Installation
