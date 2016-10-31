@@ -17,13 +17,13 @@ $ mkdir ~/opt
 ###Extract the archive to target directory:
 
 ```
-$ tar xf zookeeper-3.4.5.tar.gz -C ~/opt
+$ tar xf zookeeper-3.4.6.tar.gz -C ~/opt
 ```
 
 ###Create a soft-link for convenience:
 
 ```
-$ ln -s ~/opt/zookeeper-3.4.5 ~/opt/zookeeper
+$ ln -s ~/opt/zookeeper-3.4.6 ~/opt/zookeeper
 ```
 
 ###Copy Sample Configuration File
@@ -68,7 +68,7 @@ Trying 127.0.0.1...
 Connected to localhost.
 Escape character is '^]'.
 stat
-Zookeeper version: 3.4.5-1392090, built on 09/30/2012 17:52 GMT
+Zookeeper version: 3.4.6-1392090, built on 09/30/2012 17:52 GMT
 Clients:
 /127.0.0.1:55837[0](queued=0,recved=1,sent=0)
 
