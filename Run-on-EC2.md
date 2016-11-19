@@ -36,3 +36,9 @@ bin/kafka-topics.sh --zookeeper localhost:2181 --create --topic test --partition
 `
 bin/kafka-console-producer.sh --broker-list <data_node_ip1>:9092,<data_node_ip2>:9092 --topic test
 `
+
+
+Stop instances if no use
+```java
+aws ec2 stop-instances --instance-ids i-8e5fdf1b i-b95bdb2c
+```
