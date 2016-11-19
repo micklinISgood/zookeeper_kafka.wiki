@@ -18,15 +18,17 @@ cd kafka_2.11-0.10.1.0
 nohup bin/zookeeper-server-start.sh config/zookeeper.properties &
 nohup bin/kafka-server-start.sh config/server.properties &
 ```
-
+### Setup topic in producer(ip @ 54.186.106.59 in this example)
+```java
+bin/kafka-topics.sh --zookeeper localhost:2181 --create --topic test --partitions 1 --replication-factor 1
+```
 ### Setup consumer(ip @ 54.149.159.113 in this example)
 ```java
 bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning
 ```
 ![con](https://github.com/micklinISgood/zookeeper_kafka/blob/master/img/consumer.png)
-### Setup producer(ip @ 54.186.106.59 in this example)
+### Send message from producer(ip @ 54.186.106.59 in this example)
 ```java
-bin/kafka-topics.sh --zookeeper localhost:2181 --create --topic test --partitions 1 --replication-factor 1
 bin/kafka-console-producer.sh --broker-list <data_node_ip1>:9092,<data_node_ip2>:9092 --topic test
 ```
 ![pro](https://github.com/micklinISgood/zookeeper_kafka/blob/master/img/producer.png)
@@ -37,7 +39,7 @@ bin/kafka-console-producer.sh --broker-list <data_node_ip1>:9092,<data_node_ip2>
 
 ### Operate instances if no use
 ```java
-aws ec2 stop-instances --instance-ids i-8e5fdf1b i-b95bdb2c
+aws ec2 stop-instances --instance-ids i-3778e4a3 i-8779e513
 aws ec2 reboot-instances --instance-ids i-8e5fdf1b i-b95bdb2c
 aws ec2 terminate-instances --instance-ids i-217ee2b5
 ```
