@@ -1,16 +1,12 @@
-### Create Two EC2 instances on AWS
+### Security group configuration
+![network](https://github.com/micklinISgood/zookeeper_kafka/blob/master/img/set_security_group.png)
+### Run Two EC2 instances on AWS
 replace "mickaws" to your key name and "sg-fe872287" to your security-group 
 ```java
-aws ec2 run-instances --image-id ami-7172b611 --count 1 --instance-type t2.small --key-name mickaws --security-group-ids sg-fe872287
+aws ec2 run-instances --image-id ami-7172b611 --count 1 --instance-type t2.small --key-name mickaws --security-group-ids sg-bfe8b7c6
 ```
 ![ec2](https://github.com/micklinISgood/zookeeper_kafka/blob/master/img/ec2_m3.png)
 
-### ADD security group to both of them
-![network](https://github.com/micklinISgood/zookeeper_kafka/blob/master/img/set_security_group.png)
-```java
-aws ec2 reboot-instances --instance-ids i-8e5fdf1b i-b95bdb2c
-```
-Note: you can also configure the security group first and apply them while running instances.
 
 ### Download & Install kafka to both EC2
 [Download](https://www.apache.org/dyn/closer.cgi?path=/kafka/0.10.1.0/kafka_2.11-0.10.1.0.tgz)
@@ -42,4 +38,7 @@ bin/kafka-console-producer.sh --broker-list <data_node_ip1>:9092,<data_node_ip2>
 ### Stop instances if no use
 ```java
 aws ec2 stop-instances --instance-ids i-8e5fdf1b i-b95bdb2c
+```
+```java
+aws ec2 reboot-instances --instance-ids i-8e5fdf1b i-b95bdb2c
 ```
