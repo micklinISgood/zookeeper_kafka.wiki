@@ -2,6 +2,7 @@
 ![network](https://github.com/micklinISgood/zookeeper_kafka/blob/master/img/set_security_group.png)
 ### Run Two EC2 instances on AWS
 replace "mickaws" to your key name and "sg-bfe8b7c6" to your security-group 
+Update: t2.small is enough to run kafka
 ```java
 aws ec2 run-instances --image-id ami-7172b611 --count 1 --instance-type t2.small --key-name mickaws --security-group-ids sg-bfe8b7c6
 ```
