@@ -52,6 +52,7 @@ bin/kafka-console-producer.sh --broker-list <data_node_ip1>:9092,<data_node_ip2>
 
 ### Operate instances if no use
 ```java
+aws ec2 start-instances --instance-ids i-3778e4a3 i-8779e513
 aws ec2 stop-instances --instance-ids i-3778e4a3 i-8779e513
 aws ec2 reboot-instances --instance-ids i-8e5fdf1b i-b95bdb2c
 aws ec2 terminate-instances --instance-ids i-217ee2b5
