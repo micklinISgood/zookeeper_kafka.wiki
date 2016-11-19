@@ -23,4 +23,16 @@ nohup bin/zookeeper-server-start.sh config/zookeeper.properties &
 
 `
 nohup bin/kafka-server-start.sh config/server.properties &
+
+`
+`
+bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning
+`
+`
+bin/kafka-topics.sh --zookeeper localhost:2181 --create --topic test --partitions 1 --replication-factor 1
+`
+
+
+`
+bin/kafka-console-producer.sh --broker-list <data_node_ip1>:9092,<data_node_ip2>:9092 --topic test
 `
