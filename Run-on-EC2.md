@@ -6,7 +6,9 @@
 wget http://apache.claz.org/kafka/0.10.1.0/kafka_2.11-0.10.1.0.tgz 
 `
 
-
+`
+tar -xzf kafka_2.11-0.10.1.0.tgz
+`
 
 `
 nohup bin/zookeeper-server-start.sh config/zookeeper.properties &
