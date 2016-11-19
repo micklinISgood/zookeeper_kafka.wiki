@@ -35,10 +35,9 @@ bin/kafka-console-producer.sh --broker-list <data_node_ip1>:9092,<data_node_ip2>
 ![end](https://github.com/micklinISgood/zookeeper_kafka/blob/master/img/consumer_end.png)
 
 
-### Stop instances if no use
+### Operate instances if no use
 ```java
 aws ec2 stop-instances --instance-ids i-8e5fdf1b i-b95bdb2c
-```
-```java
 aws ec2 reboot-instances --instance-ids i-8e5fdf1b i-b95bdb2c
+aws ec2 terminate-instances --instance-ids i-217ee2b5
 ```
