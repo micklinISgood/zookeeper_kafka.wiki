@@ -1,7 +1,7 @@
 ### Create Two EC2 instances on AWS
 replace "mickaws" to your key name and "sg-fe872287" to your security-group 
 ```java
-aws ec2 run-instances --image-id ami-7172b611 --count 1 --instance-type m3.medium --key-name mickaws --security-group-ids sg-fe872287
+aws ec2 run-instances --image-id ami-7172b611 --count 1 --instance-type t2.small --key-name mickaws --security-group-ids sg-fe872287
 ```
 ![ec2](https://github.com/micklinISgood/zookeeper_kafka/blob/master/img/ec2_m3.png)
 
