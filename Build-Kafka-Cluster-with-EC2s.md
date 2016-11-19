@@ -27,6 +27,19 @@ bin/kafka-topics.sh --zookeeper localhost:2181 --create --topic test --partition
 bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning
 ```
 ![con](https://github.com/micklinISgood/zookeeper_kafka/blob/master/img/consumer.png)
+#### Handle multiple consumers
+Step 8 - Change the configs for the data nodes
+We need to update the data node configs to be able to talk with the Zookeeper node. In the terminal go to (use Vim or what ever text editor you like to fight over which is better).
+Alter the following lines in both the data nodes:
+```java
+nano config/server.properties
+broker.id=0
+zookeeper.connect=localhost:2181
+```
+The broker.id is a unique integer, so if both of our data nodes are set to 0 we are going to have a bad time, change one of them to 1.
+With zookeeper.connect you should change this from localhost to the ip address of the zookeeper node
+[Credit to edbaker](http://edbaker.weebly.com/blog/installing-kafka-on-amazons-ec2)
+
 ### Send message from producer(ip @ 54.186.106.59 in this example)
 ```java
 bin/kafka-console-producer.sh --broker-list <data_node_ip1>:9092,<data_node_ip2>:9092 --topic test
